@@ -1,0 +1,16 @@
+from django.db import models
+
+# Create your models here.
+class Category(models.Model):
+    nomi = models.CharField(max_length=35)
+
+    def __str__(self):
+        return self.nomi
+
+class Mahsulot(models.Model):
+    nomi = models.CharField(max_length=50)
+    price = models.IntegerField()
+    category = models.ForeignKey(Category,on_delete = models.CASCADE, blank=True,null=True)
+
+    def __str__(self):
+        return self.nomi
